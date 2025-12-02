@@ -5,431 +5,450 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aadil Ansari - Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a192f',
+                        'light-navy': '#112240',
+                        'lightest-navy': '#233554',
+                        slate: '#8892b0',
+                        'light-slate': '#a8b2d1',
+                        'lightest-slate': '#ccd6f6',
+                        white: '#e6f1ff',
+                        green: '#64ffda',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Calendly -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
     <style>
+        :root {
+            --navy: #0a192f;
+            --light-navy: #112240;
+            --lightest-navy: #233554;
+            --slate: #8892b0;
+            --light-slate: #a8b2d1;
+            --lightest-slate: #ccd6f6;
+            --white: #e6f1ff;
+            --green: #64ffda;
+        }
+
         body {
-            background-color: #0a192f;
-            color: #ffffff;
-            margin: 0;
-            padding: 0;
+            background-color: var(--navy);
+            color: var(--slate);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
         }
 
-        .hero-gradient {
-            background: linear-gradient(90deg, rgba(10, 25, 47, 1) 60%, rgba(10, 25, 47, 0) 100%);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--lightest-slate);
+            font-weight: 600;
         }
 
-        .hero-content {
-            position: relative;
-            z-index: 2;
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
         }
 
-        .accent-text {
-            color: #64ffda;
+        .text-green {
+            color: var(--green);
         }
 
-        .btn-primary {
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--navy);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--lightest-navy);
+            border: 3px solid var(--navy);
+            border-radius: 10px;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(17, 34, 64, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Button Styles */
+        .btn-outline {
+            color: var(--green);
             background-color: transparent;
-            border: 2px solid #64ffda;
-            color: #64ffda;
-            transition: all 0.3s ease;
+            border: 1px solid var(--green);
+            border-radius: 4px;
+            padding: 0.75rem 1.75rem;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
         }
 
-        .btn-primary:hover {
+        .btn-outline:hover {
             background-color: rgba(100, 255, 218, 0.1);
+            transform: translateY(-2px);
         }
 
-        .social-icon {
-            color: #64ffda;
+        /* Navigation */
+        nav {
             transition: all 0.3s ease;
-        }
-
-        .social-icon:hover {
-            transform: translateY(-3px);
         }
 
         .nav-link {
-            color: #8892b0;
-            transition: color 0.3s ease;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            color: var(--lightest-slate);
         }
 
         .nav-link:hover {
-            color: #64ffda;
+            color: var(--green);
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #64ffda;
+        .nav-number {
+            color: var(--green);
+            margin-right: 5px;
         }
 
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 50;
-        }
-
+        /* Section Styles */
         section {
-            padding-top: 80px;
-            /* Adjust to match nav height */
+            padding: 100px 0;
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
-        .hero-section {
-            padding-top: 100px;
-            /* Additional spacing for hero section */
+        /* Card Hover Effect */
+        .project-card {
+            transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
         }
 
-      
-        .bg-dark {
-    background-color: #112240;
-}
+        .project-card:hover {
+            transform: translateY(-7px);
+        }
 
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.py-20 {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-}
-
-.section-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: #64ffda;
-    margin-bottom: 2rem;
-    text-align: center;
-}
-
-/* Card styles */
-.card-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: center;
-}
-
-.card {
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 10px;
-    padding: 2rem;
-    width: 100%;
-    max-width: 800px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeIn 0.6s ease-out;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-.card h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: #ffffff;
-}
-
-.card ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-}
-
-.card li {
-    margin-bottom: 0.5rem;
-}
-
-/* Animation */
-@keyframes fadeIn {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-    .card {
-        padding: 1.5rem;
-    }
-
-    .section-title {
-        font-size: 2rem;
-    }
-}
+        /* Timeline Line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: var(--lightest-navy);
+        }
     </style>
-    
 </head>
 
 <body>
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-opacity-90 bg-[#0a192f] backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <a href="#" class="logo">Aadil.</a>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#experience" class="nav-link">Experience</a>
-                    <a href="#skills" class="nav-link">Skills</a>
-                    <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#contact" class="nav-link">Contact</a>
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#"
+                    class="text-green font-mono text-xl font-bold border-2 border-green p-2 rounded hover:bg-green/10 transition-colors">A.</a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <ol class="flex space-x-8 list-none m-0 p-0">
+                        <li><a href="#about" class="nav-link"><span class="nav-number">01.</span>About</a></li>
+                        <li><a href="#experience" class="nav-link"><span class="nav-number">02.</span>Experience</a>
+                        </li>
+                        <li><a href="#projects" class="nav-link"><span class="nav-number">03.</span>Work</a></li>
+                        <li><a href="#contact" class="nav-link"><span class="nav-number">04.</span>Contact</a></li>
+                    </ol>
+                    <a href="#"
+                        onclick="Calendly.initBadgeWidget({ url: 'https://calendly.com/aadil-ansari8', text: 'Book a Meeting', color: '#64ffda', textColor: '#0a192f', branding: true }); return false;"
+                        class="btn-outline ml-4">Book a Meeting</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="text-green focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <div class="relative min-h-screen flex items-center hero-section">
-        <div class="hero-gradient"></div>
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 hero-content">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h1 class="text-5xl lg:text-6xl font-bold mb-4">
-                        Hi, I'm Aadil Ansari
-                    </h1>
-                    <h2 class="text-2xl lg:text-3xl accent-text mb-6">
-                        Mobile & Frontend Developer
-                    </h2>
-                    <p class="text-gray-400 mb-8 max-w-lg">
-                        Passionate mobile developer with 6 years of experience in designing, building, and
-                        maintaining high-quality apps. Specializing in Flutter development with a proven track
-                        record in delivering robust Android and iOS applications.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="#contact" class="btn-primary px-8 py-3 rounded-md font-medium">
-                            Hire Me
-                        </a>
-                        <a href="#projects" class="btn-primary px-8 py-3 rounded-md font-medium">
-                            My Work
-                        </a>
-                    </div>
-                </div>
-                <div class="hidden lg:block">
-                    <img src="newpic.jpg" alt="Profile" class="rounded-lg object-cover w-full h-full" />
-                </div>
+    <section class="min-h-screen flex items-center justify-center px-6 sm:px-20">
+        <div class="w-full">
+            <p class="font-mono text-green mb-5" data-aos="fade-up" data-aos-delay="100">Hi, my name is</p>
+            <h1 class="text-5xl sm:text-7xl font-bold text-lightest-slate mb-4" data-aos="fade-up" data-aos-delay="200">
+                Aadil Ansari.
+            </h1>
+            <h2 class="text-4xl sm:text-6xl font-bold text-slate mb-8" data-aos="fade-up" data-aos-delay="300">
+                I build things for the mobile & web.
+            </h2>
+            <p class="max-w-xl text-slate text-lg mb-12 leading-relaxed" data-aos="fade-up" data-aos-delay="400">
+                I'm a software engineer specializing in building (and occasionally designing) exceptional digital
+                experiences. Currently, I'm focused on building accessible, human-centered products at <span
+                    class="text-green">ValueLabs</span>.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="500">
+                <a href="#projects" class="btn-outline text-center py-4 px-8">Check out my course!</a>
+                <a href="#"
+                    onclick="Calendly.initBadgeWidget({ url: 'https://calendly.com/aadil-ansari8', text: 'Book a Meeting', color: '#64ffda', textColor: '#0a192f', branding: true }); return false;"
+                    class="btn-outline text-center py-4 px-8 bg-green/10">Book a Meeting</a>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20">
+    <section id="about" class="py-20" data-aos="fade-up">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold accent-text mb-6">About Me</h2>
-            <p>
-                Hello! I'm a Sr. Software Engineer with expertise in crafting seamless user experiences across
-                mobile and web platforms. With a strong foundation in Flutter, I have delivered projects ranging from
-                banking apps to social platforms, ensuring quality and scalability at every step.
-            </p>
-        </div>
-    </section>
-
-    <section id="education" class="py-20 bg-[#112240]">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold accent-text mb-6 text-white">Education</h2>
-            <div class="space-y-8">
-                <!-- Education Card 1 -->
-                <div class="flex justify-center animate-fadeIn">
-                    <div
-                        class="bg-white/30 backdrop-blur-lg p-6 rounded-lg shadow-xl w-full sm:w-3/4 lg:w-1/2 border border-white/20">
-                        <h3 class="text-xl font-semibold text-white">MASTER OF ENGINEERING | COMPUTER ENGINEERING | 2016
-                        </h3>
-                        <p class="text-white">RCPIT SHIRPUR | 66.70%</p>
-                    </div>
+            <h2 class="text-3xl font-bold text-lightest-slate mb-8 flex items-center">
+                <span class="text-green font-mono text-xl mr-2">01.</span> About Me
+                <span class="h-px bg-lightest-navy flex-grow ml-4 max-w-xs"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="text-slate space-y-4">
+                    <p>
+                        Hello! I'm a Sr. Software Engineer with expertise in crafting seamless user experiences across
+                        mobile and web platforms. With a strong foundation in <span class="text-green">Flutter</span>, I
+                        have delivered projects ranging from
+                        banking apps to social platforms, ensuring quality and scalability at every step.
+                    </p>
+                    <p>
+                        I enjoy creating things that live on the internet. My interest in mobile development started
+                        back in 2012 when I decided to try editing custom Tumblr themes — turns out hacking together a
+                        custom reblog button taught me a lot about HTML & CSS!
+                    </p>
                 </div>
-    
-                <!-- Education Card 2 -->
-                <div class="flex justify-center animate-fadeIn">
-                    <div
-                        class="bg-white/30 backdrop-blur-lg p-6 rounded-lg shadow-xl w-full sm:w-3/4 lg:w-1/2 border border-white/20">
-                        <h3 class="text-xl font-semibold text-white">BACHELOR OF ENGINEERING | INFORMATION TECH | 2012</h3>
-                        <p class="text-white">KCE COEIT JALGAON | 67.40%</p>
+                <div class="relative group">
+                    <div class="relative z-10 w-full max-w-xs mx-auto">
+                        <img src="newpic.jpg" alt="Profile"
+                            class="rounded-lg shadow-xl grayscale hover:grayscale-0 transition-all duration-300 border-2 border-green bg-navy" />
+                        <div
+                            class="absolute inset-0 border-2 border-green rounded-lg translate-x-4 translate-y-4 -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform">
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-
-
-<section id="experience" class="py-20 bg-dark">
-    <div class="container">
-        <h2 class="section-title">Experience</h2>
-        <div class="card-container">
-            <!-- Experience Card 1 -->
-            <div class="card">
-                <h3>SOFTWARE ENGINEER | WINJIT TECHNOLOGY PVT LTD | JAN 2022 - PRESENT</h3>
-                <ul>
-                    <li>Integrated the Equitas Credit Card module into the existing 'Selfie Loan' app.</li>
-                    <li>Developed the "Momentum Money" banking application using Flutter for both web and mobile
-                        platforms, employing a test-driven approach with BLoC and Clean Architecture patterns.</li>
-                    <li>Led the project as team lead for the Potholes Patrol app, overseeing the fine-tuning process for
-                        both Android and iOS using Flutter.</li>
-                    <li>Contributed to an Angular 17 web project focused on onboarding for the Momentum Money app.</li>
-                    <li>Conducted operational feasibility analysis, problem definition, requirement gathering, and
-                        solution development.</li>
-                    <li>Managed client communications, coding, implementation, code refactoring, and optimization.</li>
-                </ul>
-            </div>
-
-            <!-- Experience Card 2 -->
-            <div class="card">
-                <h3>SOFTWARE ENGINEER | LISANETWORK PVT LTD | APRIL 2021 – JAN 2022</h3>
-                <ul>
-                    <li>Launched the LisaNetwork App from scratch, a platform for property dealers with features like
-                        user profiles, posts, and real-time chat built with Firebase Firestore.</li>
-                    <li>Developed the LisaNetwork Web App using React and Redux, offering a minimalist user interface
-                        with equivalent features to the mobile app.</li>
-                    <li>Handled feature identification, design, coding, and manual testing while ensuring client
-                        communication and code optimization.</li>
-                </ul>
-            </div>
-
-            <!-- Experience Card 3 -->
-            <div class="card">
-                <h3>SOFTWARE ENGINEER | PEACEINFOTECH SERVICES PVT LTD | APRIL 2018 – DECEMBER 2020</h3>
-                <ul>
-                    <li>Developed and optimized the "Driver on Hire" app for a Mumbai-based client using Flutter.</li>
-                    <li>Built the "BeeTruk" delivery app for clients and drivers with real-time tracking features.</li>
-                    <li>Created the "Rudraksha Jewellers" web application using Angular 11, tailored for a jewelry
-                        store.</li>
-                    <li>Managed feature design, coding, testing, and client communication.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-    
-
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20">
+    <!-- Experience Section -->
+    <section id="experience" class="py-20" data-aos="fade-up">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold accent-text mb-6">Skills</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                <div>Flutter</div>
-                <div>ReactJS</div>
-                <div>Angular 17</div>
-                <div>Firebase</div>
-                <div>Git</div>
-                <div>Agile/Scrum</div>
-                <div>Material/Tailwind/Bootstrap</div>
-                <div>Bloc/Cubit</div>
-                <div>Provider</div>
-                <div>Riverpod</div>
-                <div>Clean Architecture</div>
-                <div>MVVM</div>
-                <div>Unit Testing</div>
-                <div>CI/CD Pipeline</div>
-                <div>NodeJs</div>
-                <div>Solid Principles</div>
-                <div>Restful API</div>
-                <div>TDD</div>
+            <h2 class="text-3xl font-bold text-lightest-slate mb-12 flex items-center">
+                <span class="text-green font-mono text-xl mr-2">02.</span> Where I've Worked
+                <span class="h-px bg-lightest-navy flex-grow ml-4 max-w-xs"></span>
+            </h2>
+
+            <div class="relative pl-8 border-l-2 border-lightest-navy ml-4 md:ml-0 space-y-12">
+                <!-- Job 1 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-2 border-green bg-navy"></span>
+                    <h3 class="text-xl font-bold text-lightest-slate">Senior Software Developer - SD <span
+                            class="text-green">@
+                            ValueLabs</span></h3>
+                    <p class="font-mono text-sm text-slate mb-4">June 2025 - Present</p>
+                    <ul class="space-y-2 text-slate list-disc list-inside marker:text-green">
+                        <li>Working on Flair Airline Project.</li>
+                    </ul>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-2 border-green bg-navy"></span>
+                    <h3 class="text-xl font-bold text-lightest-slate">Software Engineer <span class="text-green">@
+                            Winjit Technology</span></h3>
+                    <p class="font-mono text-sm text-slate mb-4">Jan 2022 - June 2025</p>
+                    <ul class="space-y-2 text-slate list-disc list-inside marker:text-green">
+                        <li>Integrated the Equitas Credit Card module into the existing 'Selfie Loan' app.</li>
+                        <li>Developed the "Momentum Money" banking application using Flutter for both web and mobile
+                            platforms.</li>
+                        <li>Led the project as team lead for the Potholes Patrol app.</li>
+                        <li>Contributed to an Angular 17 web project focused on onboarding.</li>
+                    </ul>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-2 border-green bg-navy"></span>
+                    <h3 class="text-xl font-bold text-lightest-slate">Software Engineer <span class="text-green">@
+                            LisaNetwork</span></h3>
+                    <p class="font-mono text-sm text-slate mb-4">April 2021 – Jan 2022</p>
+                    <ul class="space-y-2 text-slate list-disc list-inside marker:text-green">
+                        <li>Launched the LisaNetwork App from scratch using Firebase Firestore.</li>
+                        <li>Developed the LisaNetwork Web App using React and Redux.</li>
+                        <li>Handled feature identification, design, coding, and manual testing.</li>
+                    </ul>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="relative">
+                    <span class="absolute -left-[41px] top-0 w-5 h-5 rounded-full border-2 border-green bg-navy"></span>
+                    <h3 class="text-xl font-bold text-lightest-slate">Software Engineer <span class="text-green">@
+                            PeaceInfotech</span></h3>
+                    <p class="font-mono text-sm text-slate mb-4">April 2018 – Dec 2020</p>
+                    <ul class="space-y-2 text-slate list-disc list-inside marker:text-green">
+                        <li>Developed "Driver on Hire" app using Flutter.</li>
+                        <li>Built "BeeTruk" delivery app with real-time tracking.</li>
+                        <li>Created "Rudraksha Jewellers" web application using Angular 11.</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
-
 
     <!-- Projects Section -->
-    <section id="projects" class="py-20">
+    <section id="projects" class="py-20" data-aos="fade-up">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold accent-text mb-6">Projects</h2>
-            <div class="space-y-8">
-                <div>
-                    <h3 class="text-xl font-semibold">Momentum Money App, Web (Flutter) </h3>
-                    <p>A virtual banking app available on Android, iOS, and web, offering account management, rewards,
-                        and payment card services.</p>
+            <h2 class="text-3xl font-bold text-lightest-slate mb-12 flex items-center">
+                <span class="text-green font-mono text-xl mr-2">03.</span> Some Things I've Built
+                <span class="h-px bg-lightest-navy flex-grow ml-4 max-w-xs"></span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div
+                    class="bg-light-navy p-6 rounded-lg shadow-xl hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <i class="far fa-folder text-4xl text-green"></i>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-slate hover:text-green"><i class="fab fa-github text-xl"></i></a>
+                            <a href="#" class="text-slate hover:text-green"><i
+                                    class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-lightest-slate mb-2 group-hover:text-green">Momentum Money</h3>
+                    <p class="text-slate mb-4 text-sm">A virtual banking app available on Android, iOS, and web,
+                        offering account management, rewards, and payment card services.</p>
+                    <ul class="flex flex-wrap gap-3 text-xs font-mono text-slate">
+                        <li>Flutter</li>
+                        <li>Dart</li>
+                        <li>Clean Arch</li>
+                    </ul>
                 </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Momentum Money onboarding web (Angular) </h3>
-                    <p> To register user on momentum money app seperate onboarding app was build.</p>
+
+                <!-- Project 2 -->
+                <div
+                    class="bg-light-navy p-6 rounded-lg shadow-xl hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <i class="far fa-folder text-4xl text-green"></i>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-slate hover:text-green"><i class="fab fa-github text-xl"></i></a>
+                            <a href="#" class="text-slate hover:text-green"><i
+                                    class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-lightest-slate mb-2 group-hover:text-green">Potholes Patrol</h3>
+                    <p class="text-slate mb-4 text-sm">An app enabling road users to report and document potholes for
+                        better infrastructure management.</p>
+                    <ul class="flex flex-wrap gap-3 text-xs font-mono text-slate">
+                        <li>Flutter</li>
+                        <li>Maps API</li>
+                        <li>Firebase</li>
+                    </ul>
                 </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Equitas Credit Card Module (Flutter SDK) </h3>
-                    <p>Integrated credit card functionality into an existing app, enhancing user engagement and
-                        transaction management.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Potholes Patrol (Flutter)</h3>
-                    <p>An app enabling road users to report and document potholes for better infrastructure management.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Beetruk Driver and Beetruk user</h3>
-                    <p>Courier delivery app provides convenient platform for sending and receiving
-                    packages locally and long distance. Customer can use the app to arrange for
-                    couriers to pick up parcels from the current location and deliver to recipient in
-                    other cities.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Driver on hire app(Flutter) </h3>
-                    <p>These app is available to book driver when the user has the car. He can book
-                    driver for local, outstation, round trip, oneway trip. The app also provide
-                    booking management feature which includes book specific driver, cancel
-                    booking, provide feedback etc.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Lisa Network App using Flutter</h3>
-                    <p> <p>
-                        This is a real estate website where users can connect with licensed agents to buy, rent, or sell properties
-                        including houses, bungalows, and apartments. The platform features real-time chat functionality, enabling instant
-                        communication between clients and real estate professionals for a seamless property transaction experience.
-                    </p>
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold">Lisa Network Web App using React Redux</h3>
-                    <p>
-                    <p>
-                        This is a real estate website where users can connect with licensed agents to buy, rent, or sell properties
-                        including houses, bungalows, and apartments. The platform features real-time chat functionality, enabling
-                        instant
-                        communication between clients and real estate professionals for a seamless property transaction experience.
-                    </p>
-                    </p>
+
+                <!-- Project 3 -->
+                <div
+                    class="bg-light-navy p-6 rounded-lg shadow-xl hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="flex justify-between items-center mb-6">
+                        <i class="far fa-folder text-4xl text-green"></i>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-slate hover:text-green"><i class="fab fa-github text-xl"></i></a>
+                            <a href="#" class="text-slate hover:text-green"><i
+                                    class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-lightest-slate mb-2 group-hover:text-green">Lisa Network</h3>
+                    <p class="text-slate mb-4 text-sm">Real estate platform connecting users with agents. Features
+                        real-time chat and property listings.</p>
+                    <ul class="flex flex-wrap gap-3 text-xs font-mono text-slate">
+                        <li>React</li>
+                        <li>Redux</li>
+                        <li>Firestore</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-[#112240]">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-4xl font-bold accent-text mb-6">Contact</h2>
-            <p class="mb-4">Feel free to reach out for collaborations or queries:</p>
-            <ul>
-                <li>Email: <a href="mailto:aadil.ansari8@gmail.com" class="accent-text">aadil.ansari8@gmail.com</a></li>
-                <li>Phone: +91 7276640076</li>
-                <li>LinkedIn: <a href="https://www.linkedin.com/in/aadil-ansari-5420a729/" class="accent-text"
-                        target="_blank">Aadil Ansari</a></li>
-            </ul>
-        </div>
+    <section id="contact" class="py-20 text-center max-w-2xl mx-auto" data-aos="fade-up">
+        <p class="text-green font-mono mb-4">04. What's Next?</p>
+        <h2 class="text-4xl sm:text-5xl font-bold text-lightest-slate mb-6">Get In Touch</h2>
+        <p class="text-slate text-lg mb-12">
+            Although I'm not currently looking for any new opportunities, my inbox is always open. Whether you have a
+            question or just want to say hi, I'll try my best to get back to you!
+        </p>
+        <a href="mailto:aadil.ansari8@gmail.com" class="btn-outline py-4 px-8 text-lg">Say Hello</a>
     </section>
 
-    <footer class="py-6 bg-[#0a192f] text-center">
-        <p>&copy; 2025 Aadil Ansari. All Rights Reserved.</p>
+    <!-- Footer -->
+    <footer class="py-6 text-center text-slate font-mono text-sm">
+        <div class="flex justify-center space-x-6 mb-4 md:hidden">
+            <a href="#" class="hover:text-green"><i class="fab fa-github text-xl"></i></a>
+            <a href="#" class="hover:text-green"><i class="fab fa-linkedin text-xl"></i></a>
+            <a href="#" class="hover:text-green"><i class="fab fa-twitter text-xl"></i></a>
+        </div>
+        <p class="hover:text-green transition-colors cursor-pointer">
+            Built by Aadil Ansari
+        </p>
     </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', function () {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.style.padding = '0';
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
 </body>
 
 </html>
